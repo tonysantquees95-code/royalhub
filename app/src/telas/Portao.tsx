@@ -18,6 +18,7 @@ export function Portao({ children }: { children: ReactNode }) {
   const [senha, setSenha] = useState("");
   const [msg, setMsg] = useState("");
   const [ocupado, setOcupado] = useState(false);
+  const [mostrarSenha, setMostrarSenha] = useState(false);
 
   const conferir = useCallback(async () => {
     if (!conta) return;
@@ -41,7 +42,7 @@ export function Portao({ children }: { children: ReactNode }) {
           <h1 className="text-2xl font-semibold">Entre no RoyalHub</h1>
           <p className="text-sm text-slate-300">O RoyalHub é grátis. Use o seu Vetorial ID, o mesmo da Mayvis AI, ou crie a sua conta (leva um minuto). {estado.mensagem}</p>
           <input className="campo" type="email" autoComplete="username" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <input className="campo" type="password" autoComplete="current-password" placeholder="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} />
+          <div className="flex w-full gap-2"><input className="campo min-w-0 flex-1" type={mostrarSenha ? "text" : "password"} autoComplete="current-password" placeholder="Sua senha do Vetorial ID" aria-label="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} /><button data-foco type="button" aria-pressed={mostrarSenha} onClick={() => setMostrarSenha((v) => !v)} className="botao shrink-0">{mostrarSenha ? "Ocultar" : "Mostrar"}</button></div>
           <button data-foco className="botao primario" disabled={ocupado || !email || !senha} onClick={() => tente(async () => { setEstado(await conta.entrar(email, senha)); setSenha(""); })}>Entrar</button>
           <button data-foco className="botao" onClick={() => aberto(SITE_DA_CONTA)}>Criar conta ou recuperar a senha</button>
           <p className="text-xs text-slate-400">O cadastro vale para todos os apps da Vetorial Tech. Esqueceu a senha? Recupere por e-mail ou SMS no site.</p>
@@ -51,3 +52,4 @@ export function Portao({ children }: { children: ReactNode }) {
     </div>
   );
 }
+

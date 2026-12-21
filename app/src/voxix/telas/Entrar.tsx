@@ -11,6 +11,7 @@ export function Entrar() {
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [ocupado, setOcupado] = useState(false);
+  const [mostrarSenha, setMostrarSenha] = useState(false);
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault();
@@ -28,7 +29,10 @@ export function Entrar() {
           <p className="pt-2 text-sm text-suave">Entre com o seu Vetorial ID</p>
         </div>
         <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="E-mail" className="w-full rounded-xl border border-borda bg-painel px-4 py-3 outline-none focus:border-neon" />
-        <input type="password" autoComplete="current-password" required value={senha} onChange={(e) => setSenha(e.target.value)} placeholder="Senha" className="w-full rounded-xl border border-borda bg-painel px-4 py-3 outline-none focus:border-neon" />
+        <div className="flex gap-2">
+          <input type={mostrarSenha ? "text" : "password"} autoComplete="current-password" required value={senha} onChange={(e) => setSenha(e.target.value)} placeholder="Sua senha do Vetorial ID" aria-label="Senha" className="min-h-12 min-w-0 flex-1 rounded-xl border border-borda bg-painel px-4 py-3 outline-none focus:border-neon" />
+          <button type="button" onClick={() => setMostrarSenha((v) => !v)} aria-pressed={mostrarSenha} className="min-h-12 shrink-0 rounded-xl border border-borda bg-painel px-3 text-sm font-medium">{mostrarSenha ? "Ocultar" : "Mostrar"}</button>
+        </div>
         {erro && <p className="text-sm text-erro" role="alert">{erro}</p>}
         <button disabled={ocupado} className="w-full rounded-xl bg-neon py-3 font-extrabold text-white disabled:opacity-60">{ocupado ? "Entrando…" : "Entrar"}</button>
         <p className="text-center text-sm text-suave">Ainda não tem conta? <button type="button" onClick={() => abrirLink(SITE_DA_CONTA)} className="text-neon underline">Criar o Vetorial ID</button></p>
@@ -36,3 +40,4 @@ export function Entrar() {
     </div>
   );
 }
+
