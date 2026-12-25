@@ -1,5 +1,10 @@
 # RoyalHub · Launcher de jogos e Game Space (Vetorial Tech)
 
+[![GitHub stars](https://img.shields.io/github/stars/tonysantquees95-code/royalhub?style=social)](https://github.com/tonysantquees95-code/royalhub/stargazers)
+
+⭐ **Curtiu? Deixe uma estrela neste repositório — ajuda muito a Vetorial Tech!**
+
+
 Central de jogos retrô para **Android** e **Windows**. Encontra os jogos que a pessoa já tem, organiza por console, mostra capas, abre cada jogo com o emulador certo (já com o controle e a configuração certos) e guarda os saves na nuvem com o Vetorial ID.
 
 Os APKs e instaladores saem do GitHub Actions: cada push na `main` testa tudo e publica uma release `1.N` com `Vortex.apk` e `VortexSetup.exe`.
