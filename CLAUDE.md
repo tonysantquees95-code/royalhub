@@ -47,3 +47,8 @@
 
 ## Nomes dos produtos (teste que barra nome antigo)
 - `app/teste/nomes.test.mjs` (o mesmo arquivo em todos os repositórios) reprova a publicação se um nome antigo aparecer em texto que a pessoa vê (Valeny, Vindexial, Vortexial, Vindex PDF, Vênus Vitrine, Hyperion, Valen Robô e o acento quebrado de PDFácil). Troca de nome nova = acrescente o par em `PROIBIDOS` em TODOS os repositórios. Exceção de verdade (pasta antiga a migrar, frase de teste) = uma linha com MOTIVO em `nomes.permitidos.json`. Novidades antigas já mostradas não contam.
+
+## vetorial-kit (kit comum da suíte)
+- `app/src/vetorial-kit/` é cópia do repositório vetorial-kit: não edite aqui (o teste `app/teste/vetorial-kit.test.mjs` falha). Mude no kit e leve de novo com `node scripts/levar.mjs <app>/src/vetorial-kit`.
+- Usam o kit: validação da atualização (`atualizacao.ts`) e "O que há de novo" do RoyalHub e do Voxix (`novidades.ts`, `telas/Novidades.tsx`, `voxix/novidades.ts`, `voxix/telas/Novidades.tsx`). A tela de novidades do RoyalHub fica numa `data-camada` com `data-foco` nos botões, para o controle. As cores das caixas vêm das variáveis `--vk-*` em `index.css` e `voxix/index.css`.
+- A barra de atualização do RoyalHub continua a própria (`useAtualizacao.ts` + App.tsx), porque é ligada ao Start do controle e ao "atualizar sozinho" quando não há jogo abrindo.

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./vetorial-kit/tema.css";
 
 :root {
   --neon: #ff2a3d; --neon2: #b0001a; --neon-rgb: 255, 42, 61; --neon2-rgb: 176, 0, 26; --sobre-neon: #ffffff; --brilho: .7; --carta-min: 160px;
@@ -246,3 +247,17 @@ html[data-luz] .vx-logo.parado .vx-corre { animation: none; }
 .continuar-cartao .rotulo { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--neon); }
 .continuar-cartao .titulo { display: block; font-weight: 800; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .continuar-cartao .detalhe { display: block; font-size: .78rem; color: rgb(203 213 225 / .85); }
+
+/* vetorial-kit: as caixas comuns da suíte seguem o tema escolhido no RoyalHub */
+:root {
+  --vk-fundo: var(--fundo);
+  --vk-painel: color-mix(in srgb, var(--fundo) 30%, var(--painel));
+  --vk-texto: #e8ecff;
+  --vk-suave: #cbd5e1;
+  --vk-borda: var(--borda);
+  --vk-destaque: var(--neon);
+  --vk-sobre-destaque: var(--sobre-neon);
+  --vk-novo: var(--neon);
+  --vk-melhoria: color-mix(in srgb, var(--neon2) 70%, white);
+  --vk-ok: #34d399;
+}

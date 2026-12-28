@@ -1,5 +1,7 @@
 // Atualização do RoyalHub: pergunta ao servidor da Mayvis AI qual é a versão mais nova e compara com a que está instalada.
-export interface InfoVersao { numero: number; tag: string; notas: string; tamanho: number; sha256: string; url: string }
+import { validarVersao, type InfoVersao, type RegrasVersao } from "./vetorial-kit/versao.ts";
+export type { InfoVersao };
+export { haNovaVersao, precisaConferir } from "./vetorial-kit/versao.ts";
 
 /** Número do build (run do CI) gravado no app na hora de compilar. 0 = desenvolvimento/demonstração. */
 export const BUILD: number = (() => {
@@ -8,30 +10,17 @@ export const BUILD: number = (() => {
   return Number.isInteger(n) && n > 0 ? n : 0;
 })();
 
-export const haNovaVersao = (instalada: number, nova: number | undefined | null): boolean => instalada > 0 && !!nova && nova > instalada;
-
-/** Passou tempo suficiente desde a última conferência? */
-export const precisaConferir = (ultimo: number, agora: number, horas = 6): boolean => !ultimo || agora - ultimo >= horas * 3_600_000 || agora < ultimo;
-
 /**
- * Endereço de atualização permitido: só a publicação deste app no GitHub, nunca outro repositório.
+ * Endereço de atualização permitido: só a publicação deste app no GitHub, nunca outro repositório (regra comum do vetorial-kit).
  * Aceita o nome antigo e o novo do repositório e do arquivo durante a transição da renomeação
  * (Vortex → RoyalHub); quando a transição fechar, tirar os nomes antigos daqui.
  */
-const URL_ATUALIZACAO = /^https:\/\/github\.com\/tonysantquees95-code\/(?:royalhub|Vortex)\/releases\/download\/[^/]+\/(?:RoyalHub|Vortex)(?:Setup)?\.(?:apk|exe)$/i;
-export const urlDeAtualizacaoPermitida = (url: unknown): boolean => typeof url === "string" && URL_ATUALIZACAO.test(url);
+const REGRAS: RegrasVersao = { repos: ["royalhub", "Vortex"], arquivos: ["RoyalHub.apk", "Vortex.apk", "RoyalHubSetup.exe", "VortexSetup.exe"] };
+export const urlDeAtualizacaoPermitida = (url: unknown): boolean =>
+  typeof url === "string" && validarVersao({ numero: 1, sha256: "0".repeat(64), url }, REGRAS) !== null;
 
 /** Valida o que veio do servidor antes de usar: endereço deste repositório e SHA-256 obrigatório. */
-export function versaoValida(v: unknown): InfoVersao | null {
-  if (!v || typeof v !== "object") return null;
-  const o = v as Record<string, unknown>;
-  if (typeof o.numero !== "number" || !Number.isInteger(o.numero) || !urlDeAtualizacaoPermitida(o.url)) return null;
-  if (typeof o.sha256 !== "string" || !/^[0-9a-f]{64}$/i.test(o.sha256)) return null;
-  return {
-    numero: o.numero, tag: String(o.tag ?? ""), notas: String(o.notas ?? "").slice(0, 600), tamanho: Number(o.tamanho) || 0,
-    sha256: o.sha256.toLowerCase(), url: o.url as string,
-  };
-}
+export const versaoValida = (v: unknown): InfoVersao | null => validarVersao(v, REGRAS);
 
 const REPOSITORIO = "tonysantquees95-code/royalhub";
 
