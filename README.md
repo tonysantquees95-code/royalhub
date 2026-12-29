@@ -2,7 +2,13 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/tonysantquees95-code/royalhub?style=social)](https://github.com/tonysantquees95-code/royalhub/stargazers)
 
-⭐ **Curtiu? Deixe uma estrela neste repositório — ajuda muito a Vetorial Tech!**
+⭐ **Curtiu? Deixe uma estrela!** Sou o Toni, desenvolvedor vibecode solo da Vetorial Tech — cada estrela ajuda a divulgar meu trabalho e meus projetos. Obrigado!
+
+⭐ **Liked it? Leave a star!** I'm Toni, a solo vibecode developer behind Vetorial Tech — every star helps spread the word about my work and projects. Thank you!
+
+## English
+
+Retro games hub for Android and Windows: finds your games, organizes by console, shows covers, launches with the right emulator and syncs saves with Vetorial ID.
 
 
 Central de jogos retrô para **Android** e **Windows**. Encontra os jogos que a pessoa já tem, organiza por console, mostra capas, abre cada jogo com o emulador certo (já com o controle e a configuração certos) e guarda os saves na nuvem com o Vetorial ID.
