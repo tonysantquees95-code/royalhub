@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ArquivoDoDrive, ListaDoDrive, Motor, ProgressoDoDrive } from "../ponte";
+import { idiomaAtual, localeAtual } from "../idioma";
 
 const ROMS = /\.(gba|gbc|gb|nes|sfc|smc|snes|md|gen|smd|n64|z64|v64|nds|iso|cue|bin|chm|pce|gg|sms|a26|lnx|ngp|ws|wsc|zip|7z|chd|cso|rvz|gcm)$/i;
 const CONSOLE: Record<string, string> = { gba: "gba", gbc: "gbc", gb: "gb", nes: "nes", sfc: "snes", smc: "snes", md: "megadrive", gen: "megadrive", smd: "megadrive", n64: "n64", z64: "n64", v64: "n64", nds: "nds", pce: "pcengine", gg: "gamegear", sms: "mastersystem" };
 
 export function tamanho(b: number): string {
-  if (b >= 1024 ** 3) return (b / 1024 ** 3).toFixed(2).replace(".", ",") + " GB";
-  if (b >= 1024 ** 2) return (b / 1024 ** 2).toFixed(1).replace(".", ",") + " MB";
+  if (b >= 1024 ** 3) return (b / 1024 ** 3).toFixed(2).replace(".", idiomaAtual() === "en" ? "." : ",") + " GB";
+  if (b >= 1024 ** 2) return (b / 1024 ** 2).toFixed(1).replace(".", idiomaAtual() === "en" ? "." : ",") + " MB";
   return Math.max(1, Math.round(b / 1024)) + " KB";
 }
 /** Pasta sugerida pelo nome: ROMs conhecidas vão para roms/<console>, o resto para documentos. */
@@ -77,7 +78,7 @@ export function TelaDrive({ motor, avisar, aoMudarBiblioteca }: { motor: Motor; 
       <ul className="grid gap-2">
         {dados?.arquivos.map((f) => (
           <li key={f.pasta + "/" + f.nome} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-            <div className="min-w-0"><div className="truncate font-semibold">{f.nome}</div><div className="text-xs text-slate-400">{f.pasta} · {tamanho(f.bytes)}{f.atualizado ? " · " + new Date(f.atualizado).toLocaleDateString("pt-BR") : ""}</div></div>
+            <div className="min-w-0"><div className="truncate font-semibold">{f.nome}</div><div className="text-xs text-slate-400">{f.pasta} · {tamanho(f.bytes)}{f.atualizado ? " · " + new Date(f.atualizado).toLocaleDateString(localeAtual()) : ""}</div></div>
             <div className="flex gap-2">
               <button data-foco className="botao" disabled={ocupado} onClick={() => void baixar(f)}>Baixar</button>
               <button data-foco className="botao" disabled={ocupado} onClick={() => apagar(f)}>Apagar</button>

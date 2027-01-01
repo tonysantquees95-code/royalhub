@@ -14,6 +14,8 @@ import { SEPARADORES, aplicarSeparador, corrigirFim, desfazerCorrecao, palavraAn
 import { aprender, palavrasDaPessoa, useCorretor } from "../useCorretor";
 import { mudarTeclado } from "../personalizar";
 import { useVisual } from "../useVisual";
+import { localeAtual } from "../../idioma";
+import { useIdioma } from "../../SeletorIdioma";
 
 /** Altura máxima do campo de mensagem: cresce com as linhas e, passando disso, rola por dentro. */
 const ALTURA_MAX_CAMPO = 168;
@@ -29,13 +31,14 @@ const SEM_OPCOES: string[] = [];
 
 /** A lista fica separada para não ser refeita (balão por balão) a cada letra digitada. */
 const ListaMensagens = memo(function ListaMensagens({ mensagens, aoReenviar }: { mensagens: MsgChat[]; aoReenviar: (id: string, corpo: string) => void }) {
+  useIdioma();
   return (
     <>
       {mensagens.map((m) => (
         <div key={m.id} className={`flex ${m.minha ? "justify-end" : "justify-start"}`}>
           <div className={`balao max-w-[80%] whitespace-pre-wrap break-words px-3.5 py-2 text-[15px] ${m.minha ? "balao-meu" : "border border-borda bg-painel"}`}>
             {m.autor && !m.minha && <div className="mb-0.5 text-xs font-bold text-neon">@{m.autor}</div>}
-            {m.corpo}
+            <span data-i18n-skip>{m.corpo}</span>
             <div className={`mt-0.5 text-right text-[10px] ${m.minha ? "text-white/70" : "text-suave"}`}>
               {horaMsg(m.criado)}{m.minha && (m.estado === "enviando" ? " · enviando…" : m.estado === "enviada" ? " ✓" : "")}
               {m.estado === "falhou" && <button onClick={() => aoReenviar(m.id, m.corpo)} className="ml-1 font-bold underline">não enviada · tentar de novo</button>}
@@ -47,7 +50,7 @@ const ListaMensagens = memo(function ListaMensagens({ mensagens, aoReenviar }: {
   );
 });
 
-const horaMsg = (t: number): string => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+const horaMsg = (t: number): string => new Date(t).toLocaleTimeString(localeAtual(), { hour: "2-digit", minute: "2-digit" });
 
 export interface MsgChat { id: string; minha: boolean; corpo: string; criado: number; estado: "enviando" | "enviada" | "falhou"; autor?: string }
 export interface ItemMenu { rotulo: string; perigo?: boolean; aoTocar: (avisar: (t: string) => void) => void }
@@ -88,7 +91,9 @@ export function ChatBase({ chave: apelido, titulo, subtitulo, avatar, aoVoltar, 
   // teclado do Voxix: no celular sempre que ligado; no computador só se a pessoa pedir
   const proprio = visual.teclado.usar && (visual.teclado.noPc || TELA_DE_TOQUE);
   const fim = useRef<HTMLDivElement>(null);
-  const corretorLigado = visual.teclado.corretor;
+  const idioma = useIdioma();
+  // o corretor é de português: em inglês ele não mexe no que a pessoa escreve
+  const corretorLigado = visual.teclado.corretor && idioma === "pt";
   const dic = useCorretor(corretorLigado);
   const dicRef = useRef(dic);
   dicRef.current = dic;
@@ -274,7 +279,7 @@ export function ChatBase({ chave: apelido, titulo, subtitulo, avatar, aoVoltar, 
           // pontuação na hora (no aparelho) e, em seguida, a versão mais cuidadosa do servidor
           const cru = montar(falado);
           if (textoRef.current !== cru) return; // a pessoa mexeu no texto: não mexemos
-          const local = montar(pontuacaoLocal(falado));
+          const local = montar(pontuacaoLocal(falado, idioma));
           aplicar({ texto: local, pos: local.length });
           void api.pontuar(sessao.token, falado).then((r) => {
             if (!r.ajustado || textoRef.current !== local || enviandoRef.current) return;
@@ -335,7 +340,7 @@ export function ChatBase({ chave: apelido, titulo, subtitulo, avatar, aoVoltar, 
           onChange={(e) => { marcar(null); textoRef.current = e.target.value; setTexto(e.target.value); setCursor(e.target.selectionStart ?? e.target.value.length); }}
           onSelect={(e) => setCursor(e.currentTarget.selectionStart ?? 0)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(min-width: 768px)").matches) { e.preventDefault(); void mandar(); return; } aoTeclar(e); }}
-          rows={1} maxLength={2000} placeholder={ouvindo ? (preparando ? "Preparando…" : "Fale agora…") : "Mensagem"} lang="pt-BR" autoCapitalize="sentences" autoCorrect={proprio ? "off" : "on"} spellCheck={!proprio && !(corretorLigado && tecladoFisico)}
+          rows={1} maxLength={2000} placeholder={ouvindo ? (preparando ? "Preparando…" : "Fale agora…") : "Mensagem"} lang={idioma === "en" ? "en" : "pt-BR"} autoCapitalize="sentences" autoCorrect={proprio ? "off" : "on"} spellCheck={!proprio && !(corretorLigado && tecladoFisico)}
           style={{ maxHeight: ALTURA_MAX_CAMPO }} className={`balao min-h-11 min-w-0 flex-1 resize-none [overflow-wrap:anywhere] border border-borda bg-fundo px-4 py-2.5 leading-6 outline-none focus:border-neon ${CAMPO_AUTOMATICO ? "field-sizing-content overflow-y-auto" : "overflow-hidden"}`} />
         <button disabled={!texto.trim()} className="botao-redondo grid h-11 w-11 flex-none place-items-center bg-neon text-lg font-bold text-white disabled:opacity-40" aria-label="Enviar"><Icone nome="enviar" tam={22} /></button>
       </form>

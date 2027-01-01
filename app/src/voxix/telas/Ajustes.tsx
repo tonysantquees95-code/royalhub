@@ -14,6 +14,7 @@ import { FeedbackDoApp } from "./FeedbackDoApp";
 import { Termos, Tour } from "./Apresentacao";
 import { EscolherAvatar } from "./EscolherAvatar";
 import { MeuPerfil } from "./PerfilEPrivacidade";
+import { SeletorIdioma } from "../../SeletorIdioma";
 
 export function Ajustes({ fechar }: { fechar: () => void }) {
   const { sessao, perfil, sair } = useVoxix();
@@ -69,6 +70,11 @@ export function Ajustes({ fechar }: { fechar: () => void }) {
             <span className="min-w-0 flex-1"><b className="block">Cores, formato, fundo e teclado</b><span className="block text-xs text-suave">Cor com RGB, formato dos ícones, papel de parede, emojis e o teclado do Voxix.</span></span>
             <span className="text-suave"><Icone nome="seta" tam={18} /></span>
           </button>
+        </section>
+        <section>
+          <h3 className="text-sm font-bold text-suave">Idioma</h3>
+          <p className="mt-1 text-xs text-suave">Idioma da interface. Português é o padrão.</p>
+          <div className="mt-2"><SeletorIdioma /></div>
         </section>
         <section>
           <h3 className="text-sm font-bold text-suave">Avisos</h3>

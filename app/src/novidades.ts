@@ -33,6 +33,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 26, data: "2026-12-06", tipo: "melhoria", titulo: "Agora é RoyalHub", texto: "O app mudou de nome: agora é RoyalHub, na abertura, no topo com as luzes e em todas as telas. Mesmo app: sua conta, seus jogos e suas configurações continuam iguais." },
   { id: 27, data: "2026-12-11", tipo: "correcao", titulo: "Atualização e dados mais protegidos", texto: "O RoyalHub agora só aceita atualização vinda da publicação oficial do próprio app e confere o arquivo antes de instalar. No Android, a versão publicada também deixou de ser depurável, para outros apps não lerem seus dados guardados." },
   { id: 28, data: "2026-12-26", tipo: "melhoria", titulo: "Telas no padrão da suíte", texto: "Esta tela de novidades agora é a mesma de todos os apps da Vetorial Tech, com as cores do tema que você escolheu, e dá para fechar com o controle. A atualização continua conferindo o arquivo (SHA-256) antes de instalar." },
+  { id: 29, data: "2027-01-01", tipo: "novo", titulo: "Agora em português e inglês", texto: "O RoyalHub e o Voxix agora falam português e inglês. O português continua sendo o padrão: para trocar, use o seletor PT | EN nos Ajustes (e na tela de entrada). O ditado do Voxix acompanha o idioma escolhido." },
 ];
 
 export const ROTULO = ROTULO_NOVIDADE;

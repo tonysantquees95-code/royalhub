@@ -16,6 +16,8 @@ import { Dock } from "./Dock";
 import { Icone, Icone3D } from "./Icones";
 import { conquistasDe, guardarVistas, progressoEscrito } from "../conquistas.ts";
 import { Permissoes } from "./Permissoes";
+import { SeletorIdioma } from "../SeletorIdioma";
+import { localeAtual } from "../idioma";
 import { TelaDrive } from "./Drive";
 
 export function ContaVetorial({ motor, avisar }: { motor: Motor; avisar: (t: string) => void }) {
@@ -298,7 +300,7 @@ export function TelaJogos({ motor, avisar, aoMudarBiblioteca, plats = [], oculto
         return { c, plataforma: s?.plataforma ?? null, motivo: s?.motivo ?? "", marcada: c.total >= 2 || !!s?.plataforma };
       });
       setAchadas(lista);
-      setNota(`${v.varredura.arquivos_vistos.toLocaleString("pt-BR")} arquivos olhados em ${v.varredura.discos.join(" ")}${v.varredura.completa ? "" : " (parou no limite de tempo)"}. ${lista.length ? `${lista.length} pasta(s) com jogos.` : "Não achei pastas novas com jogos."}${sug?.observacoes ? ` ${sug.observacoes}` : ""}${sug ? "" : " (sem a ajuda da IA agora)"}`);
+      setNota(`${v.varredura.arquivos_vistos.toLocaleString(localeAtual())} arquivos olhados em ${v.varredura.discos.join(" ")}${v.varredura.completa ? "" : " (parou no limite de tempo)"}. ${lista.length ? `${lista.length} pasta(s) com jogos.` : "Não achei pastas novas com jogos."}${sug?.observacoes ? ` ${sug.observacoes}` : ""}${sug ? "" : " (sem a ajuda da IA agora)"}`);
     } catch (e) { setNota(""); avisar(String(e instanceof Error ? e.message : e)); } finally { setOcupado(false); }
   };
   const adicionarAchadas = async () => {
@@ -714,6 +716,11 @@ export function Ajustes({ motor, aoAbrirArquivos, aoMudarBiblioteca, avisar, atu
               <button data-foco className="botao" onClick={() => window.dispatchEvent(new CustomEvent("vortex:feedback"))}>Enviar feedback</button>
               <button data-foco className="botao" onClick={() => window.dispatchEvent(new CustomEvent("vortex:feedback"))}>Reportar um erro</button>
             </div>
+            <section className="space-y-2 rounded-2xl bg-white/5 p-5">
+              <h3 className="text-lg font-bold">Idioma</h3>
+              <p className="text-sm text-slate-300">Idioma da interface. Português é o padrão.</p>
+              <SeletorIdioma />
+            </section>
             <OpcaoAnalogico />
             <p className="text-sm text-slate-400">Controle: direcional ou analógico move · A confirma · B volta · Y favorita · X atualiza a biblioteca · Start confere a versão do RoyalHub · LB/RB trocam de aba (a barra de baixo só responde a LB/RB). Teclado: setas ou WASD · Enter · Esc · F · Q/E.</p>
             <p className="text-sm text-slate-500">RoyalHub · Vetorial Tech{BUILD > 0 ? ` · versão 1.${BUILD}` : ""}</p>

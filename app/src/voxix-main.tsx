@@ -5,7 +5,9 @@ import { ProvedorDoVoxix } from "./voxix/estado";
 import "./voxix/index.css";
 import { iniciarVisual } from "./voxix/personalizar";
 import { registrarServiceWorker } from "./voxix/avisos";
+import { iniciarI18n } from "./idioma";
 
+iniciarI18n();
 iniciarVisual();
 registrarServiceWorker();
 

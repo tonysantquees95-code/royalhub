@@ -3,6 +3,7 @@ import { api, ErroApi, type PerfilPublico, type Presenca } from "../api";
 import { useVoxix } from "../estado";
 import { Avatar } from "../avatares";
 import { Icone } from "../icones";
+import { localeAtual } from "../../idioma";
 
 const OPCOES: { id: Presenca; nome: string; texto: string }[] = [
   { id: "amigos", nome: "Só amigos", texto: "Quem já conversou com você ou divide uma comunidade vê o que você está jogando." },
@@ -10,7 +11,7 @@ const OPCOES: { id: Presenca; nome: string; texto: string }[] = [
   { id: "invisivel", nome: "Invisível", texto: "Ninguém vê o que você está jogando agora. Seus jogos mais jogados e conquistas continuam no perfil." },
 ];
 
-const dia = (t: number) => new Date(t).toLocaleDateString("pt-BR");
+const dia = (t: number) => new Date(t).toLocaleDateString(localeAtual());
 
 /** O perfil de uma pessoa: avatar, jogando agora, 3 mais jogados e conquistas. */
 export function CartaoDePerfil({ perfil }: { perfil: PerfilPublico }) {

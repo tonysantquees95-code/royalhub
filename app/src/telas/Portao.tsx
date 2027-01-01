@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useMotor } from "../estado";
 import type { EstadoConta } from "../ponte";
 import { LogoVortex } from "./LogoVortex";
+import { SeletorIdioma } from "../SeletorIdioma";
 
 const SITE_DA_CONTA = "https://venus-servidor.tonysantquees95.workers.dev/conta.html";
 
@@ -47,6 +48,7 @@ export function Portao({ children }: { children: ReactNode }) {
           <button data-foco className="botao" onClick={() => aberto(SITE_DA_CONTA)}>Criar conta ou recuperar a senha</button>
           <p className="text-xs text-slate-400">O cadastro vale para todos os apps da Vetorial Tech. Esqueceu a senha? Recupere por e-mail ou SMS no site.</p>
           {msg && <p role="alert" className="text-sm text-rose-300">{msg}</p>}
+          <div><SeletorIdioma /></div>
         </main>
       </div>
     </div>
