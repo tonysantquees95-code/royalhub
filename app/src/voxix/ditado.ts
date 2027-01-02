@@ -3,6 +3,7 @@
 //  • Windows/navegador: grava uma frase curta (até 30 s) e o servidor transcreve; o áudio não é guardado.
 import { Capacitor } from "@capacitor/core";
 import { SERVIDOR } from "./api";
+import { idiomaAtual } from "../idioma";
 
 export interface Ditado { parar: () => Promise<void> }
 
@@ -49,7 +50,7 @@ async function ditadoDoNavegador(g: Ganchos, reserva: () => Promise<Ditado>): Pr
   const Reconhecedor = W.SpeechRecognition ?? W.webkitSpeechRecognition;
   if (!Reconhecedor) return reserva();
   const r = new Reconhecedor();
-  r.lang = "pt-BR"; r.continuous = true; r.interimResults = true;
+  r.lang = idiomaAtual() === "en" ? "en-US" : "pt-BR"; r.continuous = true; r.interimResults = true;
   let pediuParar = false, terminou = false, recebeu = false, trocou: Ditado | null = null;
   let fechado = "";
   const juntar = (a: string, b: string) => (a && b ? `${a} ${b}` : a || b);
@@ -103,7 +104,7 @@ async function ditadoNativo(g: Ganchos): Promise<Ditado> {
     g.aoFim();
   };
   // o Android encerra sozinho quando a pessoa faz uma pausa; seguimos ouvindo até ela tocar no quadradinho
-  const comecar = () => SpeechRecognition.start({ language: "pt-BR", maxResults: 1, partialResults: true, popup: false });
+  const comecar = () => SpeechRecognition.start({ language: idiomaAtual() === "en" ? "en-US" : "pt-BR", maxResults: 1, partialResults: true, popup: false });
   ouvintes.push(await SpeechRecognition.addListener("partialResults", (d: { matches?: string[] }) => {
     const t = d.matches?.[0];
     if (!t) return;

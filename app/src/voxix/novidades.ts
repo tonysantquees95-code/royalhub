@@ -44,6 +44,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 37, data: "2026-11-18", tipo: "melhoria", titulo: "Botões mais fáceis de tocar", texto: "Os botões de fechar, pular e ver mais ficaram maiores, para acertar com o dedo sem errar." },
   { id: 38, data: "2026-11-21", tipo: "novo", titulo: "Feedback e relato de erros", texto: "Em Ajustes › Sobre o Voxix você encontra Enviar feedback e Reportar um erro: conte o que achou, avise quando algo não funcionou e responda uma pesquisa rápida de 1 minuto. O Voxix está em fase de testes (beta) e cada relato ajuda a melhorar." },
   { id: 39, data: "2026-12-26", tipo: "melhoria", titulo: "Telas no padrão da suíte", texto: "Esta tela de novidades agora é a mesma de todos os apps da Vetorial Tech, com as cores do tema do Voxix." },
+  { id: 40, data: "2027-01-01", tipo: "novo", titulo: "Agora em português e inglês", texto: "O RoyalHub e o Voxix agora falam português e inglês. O português continua sendo o padrão: para trocar, use o seletor PT | EN nos Ajustes (e na tela de entrada). O ditado do Voxix acompanha o idioma escolhido." },
 ];
 
 export const ROTULO = ROTULO_NOVIDADE;

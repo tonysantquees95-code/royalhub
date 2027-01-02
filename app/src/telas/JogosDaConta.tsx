@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { ContaVetorial, ResumoPlataforma } from "../ponte";
 import type { Jogo } from "../ponte";
 import { jogosQueFaltam, type JogoDaConta } from "../nuvemJogos";
+import { localeAtual } from "../idioma";
 
 /** "Na sua conta": jogos com progresso salvo em outro aparelho que ainda não estão neste. */
 export function JogosDaConta({ conta, jogos, plats, aoProcurar }: { conta?: ContaVetorial; jogos: Jogo[]; plats: ResumoPlataforma[]; aoProcurar: () => void }) {
@@ -29,7 +30,7 @@ export function JogosDaConta({ conta, jogos, plats, aoProcurar }: { conta?: Cont
             {lista.map((j) => (
               <li key={j.chave} className="rounded-xl border border-white/10 bg-white/5 px-4 py-3">
                 <div className="font-semibold">{j.titulo}</div>
-                <div className="text-xs text-slate-400">{[nomeDaPlat(j.plataforma), j.dispositivo && `salvo em ${j.dispositivo}`, j.atualizado ? new Date(j.atualizado).toLocaleDateString("pt-BR") : ""].filter(Boolean).join(" · ")}</div>
+                <div className="text-xs text-slate-400">{[nomeDaPlat(j.plataforma), j.dispositivo && `salvo em ${j.dispositivo}`, j.atualizado ? new Date(j.atualizado).toLocaleDateString(localeAtual()) : ""].filter(Boolean).join(" · ")}</div>
                 <div className="mt-1 text-xs text-cyan-200">Baixe neste dispositivo o mesmo arquivo e continue de onde parou.</div>
               </li>
             ))}

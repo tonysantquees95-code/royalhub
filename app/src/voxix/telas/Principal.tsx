@@ -12,11 +12,12 @@ import { NovaConversa } from "./NovaConversa";
 import { Comunidade } from "./Comunidade";
 import { ListaComunidades } from "./Comunidades";
 import { avisosLigados, pedirAvisos, permissaoDeAvisos } from "../avisos";
+import { localeAtual } from "../../idioma";
 
 const hora = (t: number): string => {
   const d = new Date(t);
   const hoje = new Date();
-  return d.toDateString() === hoje.toDateString() ? d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  return d.toDateString() === hoje.toDateString() ? d.toLocaleTimeString(localeAtual(), { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString(localeAtual(), { day: "2-digit", month: "2-digit" });
 };
 
 export function Principal() {

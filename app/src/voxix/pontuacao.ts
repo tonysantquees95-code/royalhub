@@ -12,12 +12,16 @@ export function pareceUmaPergunta(frase: string): boolean {
 }
 
 /** Maiúscula no começo, ponto de interrogação em perguntas e ponto final. Não mexe no que já tem pontuação. */
-export function pontuacaoLocal(texto: string): string {
+const PERGUNTA_EN = /^(who|what|which|when|where|why|how|can|could|do|does|did|is|are|was|were|will|would|should|have|has)\b/;
+
+export function pontuacaoLocal(texto: string, idioma: "pt" | "en" = "pt"): string {
   let t = texto.replace(/\s+/g, " ").trim();
   if (!t) return t;
-  t = t.charAt(0).toLocaleUpperCase("pt-BR") + t.slice(1);
-  t = t.replace(/([.!?])\s+(\p{Ll})/gu, (_m, p: string, l: string) => `${p} ${l.toLocaleUpperCase("pt-BR")}`);
+  const locale = idioma === "en" ? "en-US" : "pt-BR";
+  t = t.charAt(0).toLocaleUpperCase(locale) + t.slice(1);
+  t = t.replace(/([.!?])\s+(\p{Ll})/gu, (_m, p: string, l: string) => `${p} ${l.toLocaleUpperCase(locale)}`);
   if (/[.!?…:;]$/.test(t)) return t;
   const ultima = t.split(/(?<=[.!?])\s+/).pop() ?? t;
-  return t + (pareceUmaPergunta(ultima) ? "?" : ".");
+  const pergunta = idioma === "en" ? PERGUNTA_EN.test(ultima.toLowerCase()) : pareceUmaPergunta(ultima);
+  return t + (pergunta ? "?" : ".");
 }

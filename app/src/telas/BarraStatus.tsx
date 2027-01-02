@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Icone } from "./Icones";
+import { localeAtual } from "../idioma";
+import { useIdioma } from "../SeletorIdioma";
 
 interface Bateria { level: number; charging: boolean; addEventListener(t: string, f: () => void): void; removeEventListener(t: string, f: () => void): void }
 
@@ -27,11 +29,12 @@ export function useStatusDoAparelho() {
 
 /** Cantos do topo: à esquerda hora e bateria; à direita controle e internet. Tudo desenhado com os mesmos ícones (e a mesma espessura) do resto do RoyalHub. */
 export function BarraStatus({ lado, hora, controle, demo }: { lado: "esquerda" | "direita"; hora: Date; controle: boolean; demo: boolean }) {
+  useIdioma();
   const { bateria, online } = useStatusDoAparelho();
   if (lado === "esquerda") {
     return (
       <div className="status-topo">
-        <span className="font-semibold tabular-nums text-white">{hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</span>
+        <span className="font-semibold tabular-nums text-white">{hora.toLocaleTimeString(localeAtual(), { hour: "2-digit", minute: "2-digit" })}</span>
         {bateria && (
           <span className={`item ${bateria.nivel <= 15 && !bateria.carregando ? "baixa" : ""}`} title={`Bateria ${bateria.nivel}%${bateria.carregando ? " (carregando)" : ""}`}>
             <svg viewBox="0 0 24 24" className="ico size-6" aria-hidden fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
